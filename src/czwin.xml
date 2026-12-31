@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<component>
+    <name>org.freedesktop.IBus.Czwin</name>
+    <description>CZ - Wintermute keyboard layout</description>
+    <exec>/usr/libexec/czwin-engine</exec>
+    <version>1.1</version>
+    <author>CZWin</author>
+    <license>MIT</license>
+    <homepage></homepage>
+    <textdomain></textdomain>
+    <engines>
+        <engine>
+            <name>czwin-ibus</name>
+            <language>cs</language>
+            <license>MIT</license>
+            <author>CZWin</author>
+            <layout>czwin</layout>
+            <longname>CZ - Wintermute</longname>
+            <description>US punctuation, Czech letters, Greek on AltGr</description>
+            <icon>ibus-keyboard</icon>
+            <symbol>cs</symbol>
+            <rank>1</rank>
+        </engine>
+    </engines>
+</component>

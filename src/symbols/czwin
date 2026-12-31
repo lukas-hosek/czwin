@@ -1,0 +1,70 @@
+// CZ - Wintermute
+// US QWERTY punctuation, Czech letters on the number row, Greek on AltGr.
+// Port of CZWin.klc. The IBus engine (czwin-engine) turns the dead keys on = and +
+// into exact Windows behaviour; without it they are ordinary acute/caron dead keys.
+
+default partial alphanumeric_keys modifier_keys
+xkb_symbols "basic" {
+
+    name[Group1] = "CZ - Wintermute";
+
+    // Number row
+    key <TLDE> { [ semicolon,  asciitilde,  degree,  grave ] };
+    key <AE01> { [ 1,          exclam      ] };
+    key <AE02> { [ ecaron,     at          ] };
+    key <AE03> { [ scaron,     numbersign  ] };
+    key <AE04> { [ ccaron,     dollar      ] };
+    key <AE05> { [ rcaron,     percent     ] };
+    key <AE06> { [ zcaron,     asciicircum ] };
+    key <AE07> { [ yacute,     ampersand   ] };
+    key <AE08> { [ aacute,     asterisk    ] };
+    key <AE09> { [ iacute,     parenleft   ] };
+    key <AE10> { [ eacute,     parenright  ] };
+    key <AE11> { [ minus,      underscore  ] };
+    key <AE12> { [ dead_acute, dead_caron  ] };
+
+    key <AD01> { type[Group1] = "ALPHABETIC", symbols[Group1] = [ q, Q ] };
+    key <AD02> { type[Group1] = "FOUR_LEVEL_SEMIALPHABETIC", symbols[Group1] = [ w, W, Greek_finalsmallsigma, NoSymbol ] };
+    key <AD03> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ e, E, Greek_epsilon, Greek_EPSILON ] };
+    key <AD04> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ r, R, Greek_rho, Greek_RHO ] };
+    key <AD05> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ t, T, Greek_tau, Greek_TAU ] };
+    key <AD06> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ y, Y, Greek_upsilon, Greek_UPSILON ] };
+    key <AD07> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ u, U, Greek_theta, Greek_THETA ] };
+    key <AD08> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ i, I, Greek_iota, Greek_IOTA ] };
+    key <AD09> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ o, O, Greek_omicron, Greek_OMICRON ] };
+    key <AD10> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ p, P, Greek_pi, Greek_PI ] };
+    key <AD11> { [ uacute,     braceleft,  bracketleft  ] };
+    key <AD12> { [ endash,     braceright, bracketright ] };
+
+    key <AC01> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ a, A, Greek_alpha, Greek_ALPHA ] };
+    key <AC02> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ s, S, Greek_sigma, Greek_SIGMA ] };
+    key <AC03> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ d, D, Greek_delta, Greek_DELTA ] };
+    key <AC04> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ f, F, Greek_phi, Greek_PHI ] };
+    key <AC05> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ g, G, Greek_gamma, Greek_GAMMA ] };
+    key <AC06> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ h, H, Greek_eta, Greek_ETA ] };
+    key <AC07> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ j, J, Greek_xi, Greek_XI ] };
+    key <AC08> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ k, K, Greek_kappa, Greek_KAPPA ] };
+    key <AC09> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ l, L, Greek_lamda, Greek_LAMDA ] };
+    key <AC10> { [ uring,      colon       ] };
+    key <AC11> { [ apostrophe, quotedbl    ] };
+    key <BKSL> { [ backslash,  bar         ] };
+
+    key <AB01> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ z, Z, Greek_zeta, Greek_ZETA ] };
+    key <AB02> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ x, X, Greek_chi, Greek_CHI ] };
+    key <AB03> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ c, C, Greek_psi, Greek_PSI ] };
+    key <AB04> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ v, V, Greek_omega, Greek_OMEGA ] };
+    key <AB05> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ b, B, Greek_beta, Greek_BETA ] };
+    key <AB06> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ n, N, Greek_nu, Greek_NU ] };
+    key <AB07> { type[Group1] = "FOUR_LEVEL_ALPHABETIC", symbols[Group1] = [ m, M, Greek_mu, Greek_MU ] };
+    key <AB08> { [ comma,      less        ] };
+    key <AB09> { [ period,     greater     ] };
+    key <AB10> { [ slash,      question    ] };
+    // Explicit type: otherwise AltGr symbols leak in from the generic pc layout
+    key <LSGT> { type[Group1] = "TWO_LEVEL", symbols[Group1] = [ backslash, bar ] };
+
+    key <SPCE> { [ space,      space       ] };
+
+    // Numpad decimal is always a full stop
+    include "kpdl(dot)"
+    include "level3(ralt_switch)"
+};

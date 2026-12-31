@@ -1,0 +1,103 @@
+#!/usr/bin/python3 -Is
+"""IBus engine for CZ - Wintermute: the Windows-style dead keys on = and +.
+
+A dead key waits for the next key. If the pair is an accent from CZWin.klc, the
+accented letter is typed. Otherwise the = or + is typed first and the next key
+then does its usual job, whatever it is (a letter, Enter, an arrow, Ctrl+S).
+"""
+import sys
+
+DEAD = {0xFE51: "=", 0xFE5A: "+"}  # dead_acute, dead_caron
+ACCENTS = {
+    "=": dict(zip("eyuioaEYUIOA", "éýúíóáÉÝÚÍÓÁ")),
+    "+": dict(zip("ertuszdcnERTUSZDCN", "ěřťůšžďčňĚŘŤŮŠŽĎČŇ")),
+}
+BACKSPACE = 0xFF08
+
+
+def process(pending, keyval, char, shortcut=False):
+    """Return (new pending, text to type, whether the key itself is used up)."""
+    if shortcut:
+        return "", pending, False
+    if keyval in DEAD:
+        if pending:  # as on Windows, == types both at once
+            return "", pending + DEAD[keyval], True
+        return DEAD[keyval], "", True
+    if not pending:
+        return "", "", False
+    if keyval == BACKSPACE:  # deletes the waiting character
+        return "", "", True
+    if char and char.isprintable():
+        return "", ACCENTS[pending].get(char, pending + char), True
+    return "", pending, False
+
+
+def main():
+    import gi
+    gi.require_version("IBus", "1.0")
+    from gi.repository import GLib, IBus
+
+    M = IBus.ModifierType
+    SHORTCUT = (M.CONTROL_MASK | M.MOD1_MASK | M.MOD4_MASK | M.SUPER_MASK
+                | M.HYPER_MASK | M.META_MASK)
+
+    def is_modifier(k):
+        # Shift..Hyper, ISO_Lock..ISO_Level5_Lock, Mode_switch, Num_Lock, Scroll_Lock
+        return 0xFFE1 <= k <= 0xFFEE or 0xFE01 <= k <= 0xFE13 or k in (0xFF7E, 0xFF7F, 0xFF14)
+
+    class Engine(IBus.Engine):
+        __gtype_name__ = "CzwinEngine"
+        pending = ""
+
+        def show(self):
+            text = IBus.Text.new_from_string(self.pending)
+            if self.pending:
+                text.append_attribute(IBus.AttrType.UNDERLINE,
+                                      IBus.AttrUnderline.SINGLE, 0, 1)
+            # COMMIT: a click or focus change keeps the waiting character
+            self.update_preedit_text_with_mode(
+                text, len(self.pending), bool(self.pending), IBus.PreeditFocusMode.COMMIT)
+
+        def do_process_key_event(self, keyval, keycode, state):
+            if state & M.RELEASE_MASK or is_modifier(keyval):
+                return False
+            # IBus maps some control keys (Enter) to control chars; not printable
+            char = IBus.keyval_to_unicode(keyval)
+            char = "" if char in ("\0", 0) else char
+            before = self.pending
+            self.pending, text, used = process(before, keyval, char, bool(state & SHORTCUT))
+            if self.pending != before:
+                self.show()
+            if text:
+                self.commit_text(IBus.Text.new_from_string(text))
+            return used
+
+        def clear(self):
+            # The client has already typed the waiting character (COMMIT mode)
+            if self.pending:
+                self.pending = ""
+                self.show()
+
+        def do_reset(self):
+            self.clear()
+
+        def do_focus_out(self):
+            self.clear()
+
+        def do_disable(self):
+            self.clear()
+
+    IBus.init()
+    bus = IBus.Bus()
+    if not bus.is_connected():
+        sys.exit("czwin-engine: IBus is not running")
+    loop = GLib.MainLoop()
+    bus.connect("disconnected", lambda _: loop.quit())
+    factory = IBus.Factory.new(bus.get_connection())
+    factory.add_engine("czwin-ibus", Engine.__gtype__)
+    bus.request_name("org.freedesktop.IBus.Czwin", 0)
+    loop.run()
+
+
+if __name__ == "__main__":
+    main()

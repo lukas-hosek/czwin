@@ -1,0 +1,6 @@
+#!/bin/sh
+set -e
+# "triggered" runs after an xkb-data update has replaced the layout lists
+case "$1" in
+    configure|triggered) /usr/libexec/czwin-register add ;;
+esac

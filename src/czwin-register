@@ -1,0 +1,71 @@
+#!/usr/bin/python3 -Is
+"""Add or remove czwin in the XKB layout lists: czwin-register add|remove [rules dir]"""
+import os, re, sys, tempfile
+import xml.etree.ElementTree as ET
+
+NAME = "CZ - Wintermute (basic, without IBus)"
+XML = f"""    <!-- czwin begin -->
+    <layout>
+      <configItem>
+        <name>czwin</name>
+        <shortDescription>cs</shortDescription>
+        <description>{NAME}</description>
+        <countryList><iso3166Id>CZ</iso3166Id></countryList>
+        <languageList><iso639Id>ces</iso639Id></languageList>
+      </configItem>
+      <variantList/>
+    </layout>
+    <!-- czwin end -->
+"""
+LST = f"  czwin           {NAME}\n"
+
+
+def edit(path, add):
+    with open(path, encoding="utf-8", newline="") as f:
+        old = f.read()
+    if path.endswith(".xml"):
+        new = re.sub(r"    <!-- czwin begin -->\n.*?<!-- czwin end -->\n", "", old, flags=re.S)
+        anchor, entry, before = "  </layoutList>\n", XML, True
+    else:
+        new = re.sub(r"^  czwin .*\n", "", old, flags=re.M)
+        anchor, entry, before = "! layout\n", LST, False
+    if add:
+        if new.count(anchor) != 1:
+            raise ValueError(f"unexpected format, left unchanged: {path}")
+        new = new.replace(anchor, entry + anchor if before else anchor + entry)
+    if path.endswith(".xml"):
+        ET.fromstring(new.encode())
+    if new == old:
+        return
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".czwin-")
+    try:
+        with os.fdopen(fd, "w", encoding="utf-8", newline="") as f:
+            f.write(new)
+            f.flush()
+            os.fsync(f.fileno())
+        os.chmod(tmp, os.stat(path).st_mode & 0o777)
+        os.replace(tmp, path)
+    except BaseException:
+        os.unlink(tmp)
+        raise
+
+
+def main():
+    if len(sys.argv) not in (2, 3) or sys.argv[1] not in ("add", "remove"):
+        sys.exit(__doc__)
+    rules = sys.argv[2] if len(sys.argv) == 3 else "/usr/share/X11/xkb/rules"
+    failed = False
+    for name in ("evdev.xml", "base.xml", "evdev.lst", "base.lst"):
+        path = os.path.join(rules, name)
+        if not os.path.exists(path):
+            continue
+        try:
+            edit(path, sys.argv[1] == "add")
+        except (ValueError, ET.ParseError) as e:
+            print(f"czwin-register: {e}", file=sys.stderr)
+            failed = True
+    sys.exit(failed)
+
+
+if __name__ == "__main__":
+    main()
