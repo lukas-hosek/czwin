@@ -3,7 +3,7 @@
     <name>org.freedesktop.IBus.Czwin</name>
     <description>CZ - Wintermute keyboard layout</description>
     <exec>/usr/libexec/czwin-engine</exec>
-    <version>1.1</version>
+    <version>1.0</version>
     <author>CZWin</author>
     <license>MIT</license>
     <homepage></homepage>

@@ -8,8 +8,8 @@ ale pokud hned po ní napíšete znak, ke kterému se dá přidat čárka, tak j
 - `=`, `Space` = `= `
 - `=`, `a` = `á`
 
-Stejně tak `Shift` + `=` píše plus, jako anglická, ale pokud hned poté napíšete písmenku, ke kterému se
-dá přidat háček, tak ho tam přidá, jako česká qwerty:
+Stejně tak `Shift` + `=` píše plus, jako anglická, ale pokud hned poté napíšete písmenko, ke kterému se
+dá přidat háček, tak ho tam přidá, jako česká QWERTY:
 
 - `Shift` + `=`, `Space` = `+ `
 - `Shift` + `=`, `e` = `ě`
@@ -17,30 +17,34 @@ dá přidat háček, tak ho tam přidá, jako česká qwerty:
 Plus pár dalších vychytávek.
 
 
-- **Číslickové klávesy:** `1 ě š č ř ž ý á í é`; s Shoftem anglické symboly
-- **`ú`, `–`, `ů`** jsou na americkách klávesách `[`, `]` a `;`. `[` a `]` s `AltGr` píší hranaté závorky.
-- **`;` and `~`** are on the key left of `1`. AltGr adds `°`, AltGr+Shift adds a backtick.
-- **`=` následováno samohláskou** dává á é í ó ú ý. **`+` následováno písmenem dává** gives ě š č ř ž ď ť ň ů.
-  Všechny ostatní klávesy dávají `=` or `+` a následně jako obvykle.
-- **AltGr + letter** dává řecká písmena.
-- **Caps Lock** dává velká česká písmena (běžné na Linuxu, jiné než na WIndows).
+- **Číselné klávesy:** `1 ě š č ř ž ý á í é`; se Shiftem anglické symboly
+- **`ú`, `–`, `ů`** jsou na amerických klávesách `[`, `]` a `;`. `[` a `]` s `AltGr` píší hranaté závorky.
+- **`;` a `~`** jsou na klávese vlevo od `1`. S `AltGr` píše `°`, s `AltGr` + `Shift` zpětný apostrof.
+- **`=` následováno samohláskou** dává á é í ó ú ý. **`+` následováno písmenem** dává ě š č ř ž ď ť ň ů.
+  Všechny ostatní klávesy napíšou `=` nebo `+` a pak fungují jako obvykle.
+- **AltGr + písmeno** dává řecká písmena.
+- **Caps Lock** dává velká česká písmena (běžné na Linuxu, jiné než na Windows).
 
 ## Instalace
 
     ./build.sh
-    sudo apt install ./dist/czwin-layout_1.1_all.deb
+    sudo apt install ./dist/czwin-layout_1.0_all.deb
 
-Odhlašte se, znovu se přihlašte, a pak přidejte:
+Odhlaste se, znovu se přihlaste, a pak přidejte:
 **Keyboard > Layouts**, přidat **Czech (CZ - Wintermute)**, verze IBus
 
-V balíku je ještě XKb verze **CZ - Wintermute (basic, without IBus)**, ale tam se klávesa `=` nechová správně -
+V balíku je ještě XKB verze **CZ - Wintermute (basic, without IBus)**, ale tam se klávesa `=` nechová správně -
 dají se psát háčky a čárky, ale ne rovnítko.
 
 ## Odinstalace
 
-Odstraňte layour v nastavení **Keyboard > Layouts**, a potom:
+Odstraňte layout v nastavení **Keyboard > Layouts**, a potom:
 
     sudo apt remove czwin-layout
+
+## Licence
+
+MIT, viz [LICENSE](LICENSE).
 
 ## Testy
 
